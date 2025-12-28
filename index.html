@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyCast - Tu Dashboard del Clima</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-gradient-to-br from-blue-400 to-blue-600 min-h-screen flex items-center justify-center p-4 text-white font-sans">
+
+    <div class="max-w-md w-full bg-white/20 backdrop-blur-lg rounded-3xl p-8 shadow-2xl border border-white/30">
+        
+        <div class="flex gap-2 mb-8">
+            <input type="text" id="cityInput" placeholder="Busca una ciudad..." 
+                class="w-full bg-white/20 border-none rounded-xl px-4 py-2 outline-none placeholder-blue-100 text-white">
+            <button id="searchBtn" class="bg-white text-blue-600 px-4 py-2 rounded-xl font-bold hover:bg-blue-50 transition">
+                🔍
+            </button>
+        </div>
+
+        <div class="text-center mb-8">
+            <h1 id="cityName" class="text-3xl font-bold">Ciudad...</h1>
+            <p id="date" class="opacity-80 text-sm">Cargando fecha...</p>
+            <div class="flex justify-center items-center my-4">
+                <img id="weatherIcon" src="https://openweathermap.org/img/wn/10d@4x.png" alt="Clima">
+                <span id="temp" class="text-6xl font-extrabold">--°</span>
+            </div>
+            <p id="description" class="text-xl capitalize italic">Esperando búsqueda</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4 border-t border-white/20 pt-6">
+            <div class="text-center p-3 bg-white/10 rounded-2xl">
+                <p class="text-xs uppercase opacity-70">Humedad</p>
+                <p id="humidity" class="text-lg font-semibold">--%</p>
+            </div>
+            <div class="text-center p-3 bg-white/10 rounded-2xl">
+                <p class="text-xs uppercase opacity-70">Viento</p>
+                <p id="wind" class="text-lg font-semibold">-- km/h</p>
+            </div>
+        </div>
+        <div class="mt-6 p-4 bg-white/10 rounded-2xl">
+    <canvas id="forecastChart"></canvas>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
